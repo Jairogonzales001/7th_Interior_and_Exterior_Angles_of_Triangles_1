@@ -1,0 +1,817 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Interior and Exterior Angles of Triangles - Part 1</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <!-- Print Worksheet Section -->
+    <div class="print-worksheet">
+        <div class="worksheet-header">
+            <h1>Interior and Exterior Angles of Triangles - Part 1</h1>
+            <p class="worksheet-subtitle">Triangle Sum Theorem Practice Worksheet</p>
+            <div class="worksheet-info">
+                <span>Name: _______________________</span>
+                <span>Date: _____________</span>
+                <span>Period: _______</span>
+            </div>
+            <div class="worksheet-standard">Standard: MA.8.GR.1.5</div>
+        </div>
+
+        <div class="worksheet-section">
+            <h2>Key Concept: Triangle Sum Theorem</h2>
+            <div class="worksheet-concept-box">
+                <p><strong>The sum of the interior angles of any triangle is always 180°.</strong></p>
+                <p>If a triangle has angles A, B, and C, then: A + B + C = 180°</p>
+            </div>
+        </div>
+
+        <div class="worksheet-section">
+            <h2>Part A: Find the Missing Angle</h2>
+            <p class="worksheet-instructions">Use the Triangle Sum Theorem to find the missing angle in each triangle.</p>
+
+            <div class="worksheet-problems">
+                <div class="worksheet-problem">
+                    <span class="problem-number">1.</span>
+                    <span>Triangle with angles 60° and 80°. Find the third angle.</span>
+                    <span class="answer-blank">_______°</span>
+                </div>
+                <div class="worksheet-problem">
+                    <span class="problem-number">2.</span>
+                    <span>Triangle with angles 45° and 90°. Find the third angle.</span>
+                    <span class="answer-blank">_______°</span>
+                </div>
+                <div class="worksheet-problem">
+                    <span class="problem-number">3.</span>
+                    <span>Triangle with angles 35° and 65°. Find the third angle.</span>
+                    <span class="answer-blank">_______°</span>
+                </div>
+                <div class="worksheet-problem">
+                    <span class="problem-number">4.</span>
+                    <span>Isosceles triangle with two angles of 70° each. Find the third angle.</span>
+                    <span class="answer-blank">_______°</span>
+                </div>
+                <div class="worksheet-problem">
+                    <span class="problem-number">5.</span>
+                    <span>Right triangle with one angle of 53°. Find the third angle.</span>
+                    <span class="answer-blank">_______°</span>
+                </div>
+            </div>
+        </div>
+
+        <div class="worksheet-section">
+            <h2>Part B: Triangle Classification</h2>
+            <p class="worksheet-instructions">Find the missing angle and classify each triangle as acute, right, or obtuse.</p>
+
+            <div class="worksheet-problems">
+                <div class="worksheet-problem">
+                    <span class="problem-number">6.</span>
+                    <span>Angles: 30°, 60°, ___°. Classification: ___________</span>
+                </div>
+                <div class="worksheet-problem">
+                    <span class="problem-number">7.</span>
+                    <span>Angles: 25°, 45°, ___°. Classification: ___________</span>
+                </div>
+                <div class="worksheet-problem">
+                    <span class="problem-number">8.</span>
+                    <span>Angles: 60°, 60°, ___°. Classification: ___________</span>
+                </div>
+            </div>
+        </div>
+
+        <div class="worksheet-section">
+            <h2>Part C: Word Problems</h2>
+            <div class="worksheet-problems">
+                <div class="worksheet-problem">
+                    <span class="problem-number">9.</span>
+                    <span>In a triangle, one angle is twice the smallest angle, and the third angle is three times the smallest angle. If the smallest angle is 30°, find all three angles.</span>
+                    <div class="answer-lines">
+                        <p>Smallest: _______° Middle: _______° Largest: _______°</p>
+                    </div>
+                </div>
+                <div class="worksheet-problem">
+                    <span class="problem-number">10.</span>
+                    <span>The angles of a triangle are in the ratio 2:3:4. Find each angle.</span>
+                    <div class="answer-lines">
+                        <p>Angle 1: _______° Angle 2: _______° Angle 3: _______°</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Main Interactive Content -->
+    <div class="container no-print">
+        <!-- Header -->
+        <header class="header">
+            <div class="header-content">
+                <h1>Interior and Exterior Angles of Triangles - Part 1</h1>
+                <div class="standards-box">
+                    <span class="standard-tag">MA.8.GR.1.5</span>
+                </div>
+            </div>
+            <button class="worksheet-btn" onclick="printWorksheet()">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M6 9V2h12v7"></path>
+                    <path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"></path>
+                    <rect x="6" y="14" width="12" height="8"></rect>
+                </svg>
+                Print Worksheet
+            </button>
+        </header>
+
+        <!-- Progress Bar -->
+        <div class="progress-container">
+            <div class="progress-bar">
+                <div class="progress-fill" id="progressFill"></div>
+            </div>
+            <div class="progress-text" id="progressText">0%</div>
+            <div class="phase-indicators">
+                <div class="phase-dot active" data-phase="1">1</div>
+                <div class="phase-dot" data-phase="2">2</div>
+                <div class="phase-dot" data-phase="3">3</div>
+                <div class="phase-dot" data-phase="4">4</div>
+                <div class="phase-dot" data-phase="5">5</div>
+            </div>
+        </div>
+
+        <!-- Phase 1: Introduction -->
+        <div class="content-card active" id="phase1">
+            <div class="phase-header">
+                <span class="phase-number">Phase 1</span>
+                <h2>Introduction to Triangle Sum Theorem</h2>
+            </div>
+
+            <div class="intro-content">
+                <div class="concept-highlight">
+                    <div class="concept-icon">
+                        <svg viewBox="0 0 100 100" width="80" height="80">
+                            <polygon points="50,15 85,80 15,80" fill="none" stroke="#0891b2" stroke-width="3"/>
+                            <text x="50" y="70" text-anchor="middle" font-size="12" fill="#0891b2">180°</text>
+                        </svg>
+                    </div>
+                    <div class="concept-text">
+                        <h3>The Triangle Sum Theorem</h3>
+                        <p>The sum of the interior angles of any triangle is always <strong>180 degrees</strong>.</p>
+                    </div>
+                </div>
+
+                <div class="learning-objectives">
+                    <h3>Today's Learning Objectives</h3>
+                    <ul>
+                        <li>Apply the Triangle Sum Theorem</li>
+                        <li>Find missing angle measures in triangles</li>
+                        <li>Understand that the sum of interior angles in a triangle is 180°</li>
+                        <li>Solve problems using the Triangle Sum Theorem</li>
+                    </ul>
+                </div>
+
+                <div class="key-concepts">
+                    <h3>Key Concepts</h3>
+
+                    <div class="concept-card">
+                        <div class="concept-visual">
+                            <svg viewBox="0 0 150 100" width="150" height="100">
+                                <polygon points="75,10 140,85 10,85" fill="none" stroke="#0891b2" stroke-width="2"/>
+                                <path d="M75,10 L75,30 L65,25" fill="none" stroke="#06b6d4" stroke-width="1.5"/>
+                                <path d="M25,85 L35,75 L40,85" fill="none" stroke="#06b6d4" stroke-width="1.5"/>
+                                <path d="M125,85 L115,75 L110,85" fill="none" stroke="#06b6d4" stroke-width="1.5"/>
+                                <text x="75" y="45" text-anchor="middle" font-size="10" fill="#0891b2">A</text>
+                                <text x="30" y="78" text-anchor="middle" font-size="10" fill="#0891b2">B</text>
+                                <text x="120" y="78" text-anchor="middle" font-size="10" fill="#0891b2">C</text>
+                            </svg>
+                        </div>
+                        <div class="concept-info">
+                            <h4>Interior Angles</h4>
+                            <p>The three angles inside a triangle are called interior angles.</p>
+                            <div class="formula-box">A + B + C = 180°</div>
+                        </div>
+                    </div>
+
+                    <div class="concept-card">
+                        <div class="concept-visual">
+                            <svg viewBox="0 0 150 100" width="150" height="100">
+                                <!-- Right triangle -->
+                                <polygon points="20,80 120,80 20,20" fill="none" stroke="#0891b2" stroke-width="2"/>
+                                <!-- Right angle symbol -->
+                                <rect x="20" y="65" width="15" height="15" fill="none" stroke="#06b6d4" stroke-width="1.5"/>
+                                <text x="50" y="50" font-size="10" fill="#0891b2">?</text>
+                                <text x="70" y="90" font-size="10" fill="#0891b2">90°</text>
+                                <text x="100" y="75" font-size="10" fill="#0891b2">35°</text>
+                            </svg>
+                        </div>
+                        <div class="concept-info">
+                            <h4>Finding Missing Angles</h4>
+                            <p>If you know two angles, subtract their sum from 180° to find the third.</p>
+                            <div class="formula-box">Missing = 180° - (known angles)</div>
+                        </div>
+                    </div>
+
+                    <div class="concept-card">
+                        <div class="concept-visual">
+                            <svg viewBox="0 0 150 100" width="150" height="100">
+                                <!-- Equilateral triangle -->
+                                <polygon points="75,15 130,85 20,85" fill="none" stroke="#0891b2" stroke-width="2"/>
+                                <text x="75" y="35" font-size="10" fill="#0891b2">60°</text>
+                                <text x="35" y="80" font-size="10" fill="#0891b2">60°</text>
+                                <text x="110" y="80" font-size="10" fill="#0891b2">60°</text>
+                            </svg>
+                        </div>
+                        <div class="concept-info">
+                            <h4>Special Triangles</h4>
+                            <p><strong>Equilateral:</strong> All angles equal 60°</p>
+                            <p><strong>Isosceles:</strong> Two angles are equal</p>
+                            <p><strong>Right:</strong> One angle is 90°</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="navigation-buttons">
+                <button class="nav-btn secondary" disabled>Previous</button>
+                <button class="nav-btn primary" onclick="nextPhase()">Continue to Video</button>
+            </div>
+        </div>
+
+        <!-- Phase 2: Video -->
+        <div class="content-card" id="phase2">
+            <div class="phase-header">
+                <span class="phase-number">Phase 2</span>
+                <h2>Video Lesson</h2>
+            </div>
+
+            <div class="video-container">
+                <iframe
+                    src="https://www.youtube.com/embed/BFCs6f1dWe8"
+                    title="Triangle Sum Theorem"
+                    allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+                    allowfullscreen>
+                </iframe>
+            </div>
+
+            <div class="video-notes">
+                <h3>Key Takeaways</h3>
+                <ul>
+                    <li>Every triangle has exactly three interior angles</li>
+                    <li>The sum of these angles is always 180°</li>
+                    <li>This works for ALL triangles: acute, right, obtuse, scalene, isosceles, equilateral</li>
+                    <li>To find a missing angle: subtract the known angles from 180°</li>
+                </ul>
+            </div>
+
+            <div class="navigation-buttons">
+                <button class="nav-btn secondary" onclick="prevPhase()">Previous</button>
+                <button class="nav-btn primary" onclick="nextPhase()">Continue to Practice</button>
+            </div>
+        </div>
+
+        <!-- Phase 3: Guided Practice -->
+        <div class="content-card" id="phase3">
+            <div class="phase-header">
+                <span class="phase-number">Phase 3</span>
+                <h2>Guided Practice</h2>
+            </div>
+
+            <p class="phase-description">Work through these exercises step by step. Complete all 4 exercises to continue.</p>
+
+            <!-- Exercise 1: Basic Triangle Sum -->
+            <div class="exercise-container" id="exercise1">
+                <div class="exercise-header">
+                    <span class="exercise-number">Exercise 1</span>
+                    <h3>Basic Triangle Sum</h3>
+                </div>
+
+                <div class="problem-display">
+                    <div class="triangle-diagram">
+                        <svg viewBox="0 0 200 150" width="200" height="150">
+                            <polygon points="100,20 180,130 20,130" fill="none" stroke="#0891b2" stroke-width="3"/>
+                            <text x="100" y="50" text-anchor="middle" font-size="16" fill="#0891b2" font-weight="bold">x</text>
+                            <text x="40" y="120" text-anchor="middle" font-size="16" fill="#0891b2" font-weight="bold">65°</text>
+                            <text x="155" y="120" text-anchor="middle" font-size="16" fill="#0891b2" font-weight="bold">75°</text>
+                        </svg>
+                    </div>
+                    <div class="problem-text">
+                        <p>Find the value of x in this triangle.</p>
+                        <p class="hint">Remember: All angles in a triangle add up to 180°</p>
+                    </div>
+                </div>
+
+                <div class="step-container" id="ex1-step1">
+                    <div class="step-header">
+                        <span class="step-badge">Step 1</span>
+                        <span>What do all the angles in a triangle add up to?</span>
+                    </div>
+                    <div class="step-content">
+                        <div class="input-group">
+                            <input type="number" id="ex1-sum" placeholder="?">
+                            <span class="unit">degrees</span>
+                            <button class="check-btn" onclick="checkStep1Ex1()">Check</button>
+                            <span class="result-badge" id="ex1-result1"></span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="step-container hidden" id="ex1-step2">
+                    <div class="step-header">
+                        <span class="step-badge">Step 2</span>
+                        <span>Add the known angles: 65° + 75° = ?</span>
+                    </div>
+                    <div class="step-content">
+                        <div class="input-group">
+                            <input type="number" id="ex1-known" placeholder="?">
+                            <span class="unit">degrees</span>
+                            <button class="check-btn" onclick="checkStep2Ex1()">Check</button>
+                            <span class="result-badge" id="ex1-result2"></span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="step-container hidden" id="ex1-step3">
+                    <div class="step-header">
+                        <span class="step-badge">Step 3</span>
+                        <span>Subtract from 180° to find x: 180° - 140° = ?</span>
+                    </div>
+                    <div class="step-content">
+                        <div class="input-group">
+                            <input type="number" id="ex1-answer" placeholder="?">
+                            <span class="unit">degrees</span>
+                            <button class="check-btn" onclick="checkStep3Ex1()">Check</button>
+                            <span class="result-badge" id="ex1-result3"></span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="step-container hidden" id="ex1-step4">
+                    <div class="step-header complete">
+                        <span class="step-badge success">Complete!</span>
+                        <span>x = 40°</span>
+                    </div>
+                    <button class="continue-btn" onclick="completeExercise(1)">Continue to Exercise 2</button>
+                </div>
+            </div>
+
+            <!-- Exercise 2: Right Triangle -->
+            <div class="exercise-container" id="exercise2" style="display: none;">
+                <div class="exercise-header">
+                    <span class="exercise-number">Exercise 2</span>
+                    <h3>Right Triangle</h3>
+                </div>
+
+                <div class="problem-display">
+                    <div class="triangle-diagram">
+                        <svg viewBox="0 0 200 150" width="200" height="150">
+                            <polygon points="30,130 170,130 30,30" fill="none" stroke="#0891b2" stroke-width="3"/>
+                            <!-- Right angle symbol -->
+                            <rect x="30" y="110" width="20" height="20" fill="none" stroke="#06b6d4" stroke-width="2"/>
+                            <text x="30" y="70" text-anchor="middle" font-size="16" fill="#0891b2" font-weight="bold">x</text>
+                            <text x="50" y="125" text-anchor="middle" font-size="14" fill="#0891b2" font-weight="bold">90°</text>
+                            <text x="130" y="125" text-anchor="middle" font-size="16" fill="#0891b2" font-weight="bold">52°</text>
+                        </svg>
+                    </div>
+                    <div class="problem-text">
+                        <p>Find angle x in this right triangle.</p>
+                        <p class="hint">A right angle is always 90°</p>
+                    </div>
+                </div>
+
+                <div class="step-container" id="ex2-step1">
+                    <div class="step-header">
+                        <span class="step-badge">Step 1</span>
+                        <span>Add the known angles: 90° + 52° = ?</span>
+                    </div>
+                    <div class="step-content">
+                        <div class="input-group">
+                            <input type="number" id="ex2-known" placeholder="?">
+                            <span class="unit">degrees</span>
+                            <button class="check-btn" onclick="checkStep1Ex2()">Check</button>
+                            <span class="result-badge" id="ex2-result1"></span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="step-container hidden" id="ex2-step2">
+                    <div class="step-header">
+                        <span class="step-badge">Step 2</span>
+                        <span>Find x: 180° - 142° = ?</span>
+                    </div>
+                    <div class="step-content">
+                        <div class="input-group">
+                            <input type="number" id="ex2-answer" placeholder="?">
+                            <span class="unit">degrees</span>
+                            <button class="check-btn" onclick="checkStep2Ex2()">Check</button>
+                            <span class="result-badge" id="ex2-result2"></span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="step-container hidden" id="ex2-step3">
+                    <div class="step-header complete">
+                        <span class="step-badge success">Complete!</span>
+                        <span>x = 38°</span>
+                    </div>
+                    <button class="continue-btn" onclick="completeExercise(2)">Continue to Exercise 3</button>
+                </div>
+            </div>
+
+            <!-- Exercise 3: Isosceles Triangle -->
+            <div class="exercise-container" id="exercise3" style="display: none;">
+                <div class="exercise-header">
+                    <span class="exercise-number">Exercise 3</span>
+                    <h3>Isosceles Triangle</h3>
+                </div>
+
+                <div class="problem-display">
+                    <div class="triangle-diagram">
+                        <svg viewBox="0 0 200 150" width="200" height="150">
+                            <polygon points="100,20 170,130 30,130" fill="none" stroke="#0891b2" stroke-width="3"/>
+                            <!-- Equal side marks -->
+                            <line x1="60" y1="70" x2="70" y2="75" stroke="#06b6d4" stroke-width="2"/>
+                            <line x1="130" y1="70" x2="140" y2="75" stroke="#06b6d4" stroke-width="2"/>
+                            <text x="100" y="50" text-anchor="middle" font-size="16" fill="#0891b2" font-weight="bold">40°</text>
+                            <text x="50" y="120" text-anchor="middle" font-size="16" fill="#0891b2" font-weight="bold">x</text>
+                            <text x="150" y="120" text-anchor="middle" font-size="16" fill="#0891b2" font-weight="bold">x</text>
+                        </svg>
+                    </div>
+                    <div class="problem-text">
+                        <p>In this isosceles triangle, the two base angles are equal.</p>
+                        <p class="hint">If the top angle is 40° and the base angles are equal, find x.</p>
+                    </div>
+                </div>
+
+                <div class="step-container" id="ex3-step1">
+                    <div class="step-header">
+                        <span class="step-badge">Step 1</span>
+                        <span>What do both base angles add up to? (180° - 40° = ?)</span>
+                    </div>
+                    <div class="step-content">
+                        <div class="input-group">
+                            <input type="number" id="ex3-remaining" placeholder="?">
+                            <span class="unit">degrees</span>
+                            <button class="check-btn" onclick="checkStep1Ex3()">Check</button>
+                            <span class="result-badge" id="ex3-result1"></span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="step-container hidden" id="ex3-step2">
+                    <div class="step-header">
+                        <span class="step-badge">Step 2</span>
+                        <span>Divide by 2 to find each base angle: 140° ÷ 2 = ?</span>
+                    </div>
+                    <div class="step-content">
+                        <div class="input-group">
+                            <input type="number" id="ex3-answer" placeholder="?">
+                            <span class="unit">degrees</span>
+                            <button class="check-btn" onclick="checkStep2Ex3()">Check</button>
+                            <span class="result-badge" id="ex3-result2"></span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="step-container hidden" id="ex3-step3">
+                    <div class="step-header complete">
+                        <span class="step-badge success">Complete!</span>
+                        <span>x = 70° (Each base angle is 70°)</span>
+                    </div>
+                    <button class="continue-btn" onclick="completeExercise(3)">Continue to Exercise 4</button>
+                </div>
+            </div>
+
+            <!-- Exercise 4: Word Problem -->
+            <div class="exercise-container" id="exercise4" style="display: none;">
+                <div class="exercise-header">
+                    <span class="exercise-number">Exercise 4</span>
+                    <h3>Triangle Angle Problem</h3>
+                </div>
+
+                <div class="problem-display">
+                    <div class="triangle-diagram">
+                        <svg viewBox="0 0 200 150" width="200" height="150">
+                            <polygon points="100,20 180,130 20,130" fill="none" stroke="#0891b2" stroke-width="3"/>
+                            <text x="100" y="50" text-anchor="middle" font-size="14" fill="#0891b2" font-weight="bold">x + 10°</text>
+                            <text x="40" y="120" text-anchor="middle" font-size="16" fill="#0891b2" font-weight="bold">x</text>
+                            <text x="155" y="120" text-anchor="middle" font-size="16" fill="#0891b2" font-weight="bold">2x</text>
+                        </svg>
+                    </div>
+                    <div class="problem-text">
+                        <p>The angles of a triangle are x, 2x, and (x + 10)°.</p>
+                        <p class="hint">Set up an equation: x + 2x + (x + 10) = 180</p>
+                    </div>
+                </div>
+
+                <div class="step-container" id="ex4-step1">
+                    <div class="step-header">
+                        <span class="step-badge">Step 1</span>
+                        <span>Combine like terms: x + 2x + x + 10 = 180. What is the coefficient of x?</span>
+                    </div>
+                    <div class="step-content">
+                        <div class="input-group">
+                            <input type="number" id="ex4-coef" placeholder="?">
+                            <span class="unit">x + 10 = 180</span>
+                            <button class="check-btn" onclick="checkStep1Ex4()">Check</button>
+                            <span class="result-badge" id="ex4-result1"></span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="step-container hidden" id="ex4-step2">
+                    <div class="step-header">
+                        <span class="step-badge">Step 2</span>
+                        <span>Subtract 10 from both sides: 4x = ?</span>
+                    </div>
+                    <div class="step-content">
+                        <div class="input-group">
+                            <input type="number" id="ex4-simplified" placeholder="?">
+                            <button class="check-btn" onclick="checkStep2Ex4()">Check</button>
+                            <span class="result-badge" id="ex4-result2"></span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="step-container hidden" id="ex4-step3">
+                    <div class="step-header">
+                        <span class="step-badge">Step 3</span>
+                        <span>Divide by 4: x = ?</span>
+                    </div>
+                    <div class="step-content">
+                        <div class="input-group">
+                            <input type="number" id="ex4-answer" placeholder="?">
+                            <span class="unit">degrees</span>
+                            <button class="check-btn" onclick="checkStep3Ex4()">Check</button>
+                            <span class="result-badge" id="ex4-result3"></span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="step-container hidden" id="ex4-step4">
+                    <div class="step-header complete">
+                        <span class="step-badge success">Complete!</span>
+                        <span>x = 42.5° (Angles are 42.5°, 85°, and 52.5°)</span>
+                    </div>
+                    <button class="continue-btn" onclick="completeExercise(4)">Continue to Independent Practice</button>
+                </div>
+            </div>
+
+            <div class="navigation-buttons">
+                <button class="nav-btn secondary" onclick="prevPhase()">Previous</button>
+                <button class="nav-btn primary" onclick="nextPhase()" id="phase3Next" disabled>Continue</button>
+            </div>
+        </div>
+
+        <!-- Phase 4: Independent Practice -->
+        <div class="content-card" id="phase4">
+            <div class="phase-header">
+                <span class="phase-number">Phase 4</span>
+                <h2>Independent Practice</h2>
+            </div>
+
+            <p class="phase-description">Now try these problems on your own! Score: <span id="independentScore">0</span>/10</p>
+
+            <div class="independent-grid">
+                <div class="independent-problem">
+                    <span class="problem-number">1</span>
+                    <div class="problem-content">
+                        <p>Triangle angles: 50°, 70°, x. Find x.</p>
+                        <div class="input-row">
+                            <input type="number" id="ind1-input" placeholder="?">
+                            <span class="unit">°</span>
+                            <button class="submit-btn" onclick="checkIndependent(1)">Submit</button>
+                            <span class="result-icon" id="ind1-result"></span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="independent-problem">
+                    <span class="problem-number">2</span>
+                    <div class="problem-content">
+                        <p>Right triangle: 90°, 27°, x. Find x.</p>
+                        <div class="input-row">
+                            <input type="number" id="ind2-input" placeholder="?">
+                            <span class="unit">°</span>
+                            <button class="submit-btn" onclick="checkIndependent(2)">Submit</button>
+                            <span class="result-icon" id="ind2-result"></span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="independent-problem">
+                    <span class="problem-number">3</span>
+                    <div class="problem-content">
+                        <p>Triangle: 45°, 45°, x. Find x.</p>
+                        <div class="input-row">
+                            <input type="number" id="ind3-input" placeholder="?">
+                            <span class="unit">°</span>
+                            <button class="submit-btn" onclick="checkIndependent(3)">Submit</button>
+                            <span class="result-icon" id="ind3-result"></span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="independent-problem">
+                    <span class="problem-number">4</span>
+                    <div class="problem-content">
+                        <p>Triangle: 30°, 60°, x. Find x.</p>
+                        <div class="input-row">
+                            <input type="number" id="ind4-input" placeholder="?">
+                            <span class="unit">°</span>
+                            <button class="submit-btn" onclick="checkIndependent(4)">Submit</button>
+                            <span class="result-icon" id="ind4-result"></span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="independent-problem">
+                    <span class="problem-number">5</span>
+                    <div class="problem-content">
+                        <p>Triangle: 88°, 47°, x. Find x.</p>
+                        <div class="input-row">
+                            <input type="number" id="ind5-input" placeholder="?">
+                            <span class="unit">°</span>
+                            <button class="submit-btn" onclick="checkIndependent(5)">Submit</button>
+                            <span class="result-icon" id="ind5-result"></span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="independent-problem">
+                    <span class="problem-number">6</span>
+                    <div class="problem-content">
+                        <p>Equilateral triangle: All angles equal. Find each angle.</p>
+                        <div class="input-row">
+                            <input type="number" id="ind6-input" placeholder="?">
+                            <span class="unit">°</span>
+                            <button class="submit-btn" onclick="checkIndependent(6)">Submit</button>
+                            <span class="result-icon" id="ind6-result"></span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="independent-problem">
+                    <span class="problem-number">7</span>
+                    <div class="problem-content">
+                        <p>Isosceles: Top angle 50°, base angles equal. Find one base angle.</p>
+                        <div class="input-row">
+                            <input type="number" id="ind7-input" placeholder="?">
+                            <span class="unit">°</span>
+                            <button class="submit-btn" onclick="checkIndependent(7)">Submit</button>
+                            <span class="result-icon" id="ind7-result"></span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="independent-problem">
+                    <span class="problem-number">8</span>
+                    <div class="problem-content">
+                        <p>Triangle: 115°, 35°, x. Find x.</p>
+                        <div class="input-row">
+                            <input type="number" id="ind8-input" placeholder="?">
+                            <span class="unit">°</span>
+                            <button class="submit-btn" onclick="checkIndependent(8)">Submit</button>
+                            <span class="result-icon" id="ind8-result"></span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="independent-problem">
+                    <span class="problem-number">9</span>
+                    <div class="problem-content">
+                        <p>Right triangle: 90°, 63°, x. Find x.</p>
+                        <div class="input-row">
+                            <input type="number" id="ind9-input" placeholder="?">
+                            <span class="unit">°</span>
+                            <button class="submit-btn" onclick="checkIndependent(9)">Submit</button>
+                            <span class="result-icon" id="ind9-result"></span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="independent-problem">
+                    <span class="problem-number">10</span>
+                    <div class="problem-content">
+                        <p>Isosceles: Base angles 72° each. Find top angle.</p>
+                        <div class="input-row">
+                            <input type="number" id="ind10-input" placeholder="?">
+                            <span class="unit">°</span>
+                            <button class="submit-btn" onclick="checkIndependent(10)">Submit</button>
+                            <span class="result-icon" id="ind10-result"></span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="final-score" id="finalScore" style="display: none;">
+                <h3>Practice Complete!</h3>
+                <p>Your Score: <span id="finalScoreNumber"></span></p>
+            </div>
+
+            <div class="navigation-buttons">
+                <button class="nav-btn secondary" onclick="prevPhase()">Previous</button>
+                <button class="nav-btn primary" onclick="nextPhase()" id="phase4Next" disabled>Complete Lesson</button>
+            </div>
+        </div>
+
+        <!-- Phase 5: Completion -->
+        <div class="content-card" id="phase5">
+            <div class="phase-header">
+                <span class="phase-number">Phase 5</span>
+                <h2>Lesson Complete!</h2>
+            </div>
+
+            <div class="completion-content">
+                <div class="completion-icon">
+                    <svg viewBox="0 0 100 100" width="100" height="100">
+                        <circle cx="50" cy="50" r="45" fill="#0891b2" opacity="0.2"/>
+                        <polygon points="50,20 75,75 25,75" fill="none" stroke="#0891b2" stroke-width="4"/>
+                        <path d="M35,55 L45,65 L65,40" fill="none" stroke="#10b981" stroke-width="4" stroke-linecap="round"/>
+                    </svg>
+                </div>
+
+                <h3>Congratulations!</h3>
+                <p>You've completed the Interior and Exterior Angles of Triangles - Part 1 lesson!</p>
+
+                <div class="summary-box">
+                    <h4>What You Learned:</h4>
+                    <ul>
+                        <li>The Triangle Sum Theorem: All interior angles sum to 180°</li>
+                        <li>How to find missing angles in triangles</li>
+                        <li>Special triangles: equilateral, isosceles, right</li>
+                        <li>Solving equations using the Triangle Sum Theorem</li>
+                    </ul>
+                </div>
+
+                <div class="score-summary">
+                    <h4>Your Results</h4>
+                    <div class="score-details">
+                        <div class="score-item">
+                            <span class="score-label">Guided Practice</span>
+                            <span class="score-value">4/4</span>
+                        </div>
+                        <div class="score-item">
+                            <span class="score-label">Independent Practice</span>
+                            <span class="score-value" id="finalIndScore">0/10</span>
+                        </div>
+                        <div class="score-item total">
+                            <span class="score-label">Overall Score</span>
+                            <span class="score-value" id="overallScore">4/14</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="print-summary">
+                    <p><strong>Standard:</strong> MA.8.GR.1.5</p>
+                </div>
+
+                <div class="action-buttons">
+                    <button class="action-btn" onclick="printResults()">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M6 9V2h12v7"></path>
+                            <path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"></path>
+                            <rect x="6" y="14" width="12" height="8"></rect>
+                        </svg>
+                        Print Results
+                    </button>
+                    <button class="action-btn secondary" onclick="restartLesson()">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"></path>
+                            <path d="M3 3v5h5"></path>
+                        </svg>
+                        Restart Lesson
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Print Results Section -->
+    <div class="print-results">
+        <div class="results-header">
+            <h1>Interior and Exterior Angles of Triangles - Part 1</h1>
+            <p>Student Results</p>
+            <div class="results-info">
+                <span>Name: _______________________</span>
+                <span>Date: _____________</span>
+            </div>
+            <div class="results-standard">Standard: MA.8.GR.1.5</div>
+        </div>
+
+        <div class="results-section">
+            <h2>Guided Practice: 4/4</h2>
+            <p class="results-note">All guided exercises completed successfully.</p>
+        </div>
+
+        <div class="results-section">
+            <h2>Independent Practice Results</h2>
+            <div id="printIndependentResults"></div>
+        </div>
+
+        <div class="results-final">
+            <h2>Final Score: <span id="printFinalScore"></span></h2>
+            <p>Percentage: <span id="printPercentage"></span></p>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
